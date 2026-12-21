@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/api/vehicles/:id/brandname",
+    "model": "brands",
+    "title": "Марка автомобиля",
+    "sql": "SELECT b.name FROM vehicles v JOIN car_models m ON m.model_id=v.model_id JOIN brands b ON b.brand_id=m.brand_id WHERE v.vehicle_id=:id",
+    "many": false
+  },
+  {
+    "path": "/api/vehicles/:id/brand",
+    "model": "brands",
+    "title": "Карточка марки",
+    "sql": "SELECT b.* FROM vehicles v JOIN car_models m ON m.model_id=v.model_id JOIN brands b ON b.brand_id=m.brand_id WHERE v.vehicle_id=:id",
+    "many": false
+  },
+  {
+    "path": "/api/brands/:id/available",
+    "model": "vehicles",
+    "title": "Свободные машины марки",
+    "sql": "SELECT v.* FROM vehicles v JOIN car_models m ON m.model_id=v.model_id WHERE m.brand_id=:id AND v.vehicle_status='available' ORDER BY v.vehicle_id",
+    "many": true
+  },
+  {
+    "path": "/api/vehicles/:id/options",
+    "model": "equipment_options",
+    "title": "Установленные опции",
+    "sql": "SELECT o.* FROM equipment_options o JOIN vehicle_equipment e ON e.option_id=o.option_id WHERE e.vehicle_id=:id ORDER BY o.option_id",
+    "many": true
+  },
+  {
+    "path": "/api/customers/:id/reservations",
+    "model": "reservations",
+    "title": "Резервы клиента",
+    "sql": "SELECT r.* FROM reservations r WHERE r.customer_id=:id ORDER BY r.reservation_id",
+    "many": true
+  },
+  {
+    "path": "/api/sales/:id/payments",
+    "model": "sale_payments",
+    "title": "Полученные платежи",
+    "sql": "SELECT p.* FROM sale_payments p WHERE p.sale_id=:id AND p.status='received' ORDER BY p.payment_id",
+    "many": true
+  },
+  {
+    "path": "/api/price_lists/:id/items",
+    "model": "price_list_items",
+    "title": "Состав прайс-листа",
+    "sql": "SELECT i.* FROM price_list_items i WHERE i.price_list_id=:id ORDER BY i.vehicle_id",
+    "many": true
+  }
+]

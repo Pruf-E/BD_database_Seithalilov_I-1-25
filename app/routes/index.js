@@ -9,3 +9,6 @@ for (const [table,{pk}] of Object.entries(schema)) {
   ]) routes.push({table,path:url,method,action});
 }
 module.exports = routes;
+
+for (const q of require('../controllers/queries.json'))
+  routes.push({...q,method:'get',action:'raw'});
