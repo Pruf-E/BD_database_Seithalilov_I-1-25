@@ -1,0 +1,6304 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Автомобильный салон",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/brands": {
+      "get": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/brands"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/brands"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/brandsInput"
+              },
+              "example": {
+                "name": "Volvo",
+                "country": "Швеция"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/brands/{brand_id}": {
+      "get": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "brand_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/brands"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "brand_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/brands"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/brandsUpdate"
+              },
+              "example": {
+                "name": "Volvo",
+                "country": "Швеция"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "brand_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/car_models": {
+      "get": {
+        "tags": [
+          "Модель"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/car_models"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Модель"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/car_models"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/car_modelsInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Модель"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/car_models/{model_id}": {
+      "get": {
+        "tags": [
+          "Модель"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/car_models"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Модель"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/car_models"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/car_modelsUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Модель"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/customers": {
+      "get": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/customers"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/customers"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/customersInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/customers/{customer_id}": {
+      "get": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/customers"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/customers"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/customersUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/employees": {
+      "get": {
+        "tags": [
+          "Сотрудник"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/employees"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Сотрудник"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employees"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/employeesInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Сотрудник"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/employees/{employee_id}": {
+      "get": {
+        "tags": [
+          "Сотрудник"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employees"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Сотрудник"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employees"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/employeesUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Сотрудник"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicles": {
+      "get": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/vehicles"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vehiclesInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{vehicle_id}": {
+      "get": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicles"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vehiclesUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/equipment_options": {
+      "get": {
+        "tags": [
+          "Опция"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/equipment_options"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Опция"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/equipment_options"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/equipment_optionsInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Опция"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/equipment_options/{option_id}": {
+      "get": {
+        "tags": [
+          "Опция"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "option_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/equipment_options"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Опция"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "option_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/equipment_options"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/equipment_optionsUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Опция"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "option_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicle_equipment": {
+      "get": {
+        "tags": [
+          "Установка опции"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/vehicle_equipment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Установка опции"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicle_equipment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vehicle_equipmentInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Установка опции"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicle_equipment/{vehicle_id}/{option_id}": {
+      "get": {
+        "tags": [
+          "Установка опции"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          },
+          {
+            "name": "option_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicle_equipment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Установка опции"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          },
+          {
+            "name": "option_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vehicle_equipment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vehicle_equipmentUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Установка опции"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          },
+          {
+            "name": "option_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/price_lists": {
+      "get": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/price_lists"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/price_lists"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/price_listsInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/price_lists/{price_list_id}": {
+      "get": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "price_list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/price_lists"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "price_list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/price_lists"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/price_listsUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "price_list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/price_list_items": {
+      "get": {
+        "tags": [
+          "Позиция прайса"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/price_list_items"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Позиция прайса"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/price_list_items"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/price_list_itemsInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Позиция прайса"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/price_list_items/{price_list_id}/{vehicle_id}": {
+      "get": {
+        "tags": [
+          "Позиция прайса"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "price_list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          },
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/price_list_items"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Позиция прайса"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "price_list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          },
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/price_list_items"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/price_list_itemsUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Позиция прайса"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "price_list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          },
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/reservations": {
+      "get": {
+        "tags": [
+          "Резерв"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/reservations"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Резерв"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/reservations"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/reservationsInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Резерв"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/reservations/{reservation_id}": {
+      "get": {
+        "tags": [
+          "Резерв"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/reservations"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Резерв"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/reservations"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/reservationsUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Резерв"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/test_drives": {
+      "get": {
+        "tags": [
+          "Тест-драйв"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/test_drives"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Тест-драйв"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/test_drives"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/test_drivesInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Тест-драйв"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/test_drives/{test_drive_id}": {
+      "get": {
+        "tags": [
+          "Тест-драйв"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "test_drive_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/test_drives"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Тест-драйв"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "test_drive_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/test_drives"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/test_drivesUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Тест-драйв"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "test_drive_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/sales": {
+      "get": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/sales"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sales"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/salesInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/sales/{sale_id}": {
+      "get": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "sale_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sales"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "sale_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sales"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/salesUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "sale_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/sale_payments": {
+      "get": {
+        "tags": [
+          "Платёж"
+        ],
+        "summary": "Список",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/sale_payments"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Платёж"
+        ],
+        "summary": "Создать",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sale_payments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/sale_paymentsInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Платёж"
+        ],
+        "summary": "Удалить все записи",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "YES"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/sale_payments/{payment_id}": {
+      "get": {
+        "tags": [
+          "Платёж"
+        ],
+        "summary": "По ключу",
+        "parameters": [
+          {
+            "name": "payment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sale_payments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Платёж"
+        ],
+        "summary": "Изменить поля",
+        "parameters": [
+          {
+            "name": "payment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sale_payments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/sale_paymentsUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Платёж"
+        ],
+        "summary": "Удалить по ключу",
+        "parameters": [
+          {
+            "name": "payment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{id}/brandname": {
+      "get": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Марка автомобиля",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{id}/brand": {
+      "get": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Карточка марки",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/brands"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/brands/{id}/available": {
+      "get": {
+        "tags": [
+          "Марка"
+        ],
+        "summary": "Свободные машины марки",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/vehicles"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{id}/options": {
+      "get": {
+        "tags": [
+          "Автомобиль"
+        ],
+        "summary": "Установленные опции",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/equipment_options"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/customers/{id}/reservations": {
+      "get": {
+        "tags": [
+          "Клиент"
+        ],
+        "summary": "Резервы клиента",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/reservations"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/sales/{id}/payments": {
+      "get": {
+        "tags": [
+          "Продажа"
+        ],
+        "summary": "Полученные платежи",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/sale_payments"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/price_lists/{id}/items": {
+      "get": {
+        "tags": [
+          "Прайс-лист"
+        ],
+        "summary": "Состав прайс-листа",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успех",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/price_list_items"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные"
+          },
+          "404": {
+            "description": "Запись не найдена"
+          },
+          "409": {
+            "description": "Конфликт ключей"
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "brands": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "country": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80,
+            "nullable": true
+          },
+          "website": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "brandsInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "country": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80,
+            "nullable": true
+          },
+          "website": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      },
+      "brandsUpdate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "country": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80,
+            "nullable": true
+          },
+          "website": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "car_models": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "brand_id": {
+            "description": "BIGINT → brands",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "model_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "body_type": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "enum": [
+              "sedan",
+              "hatchback",
+              "wagon",
+              "suv",
+              "coupe",
+              "van",
+              "other"
+            ],
+            "maxLength": 30
+          },
+          "engine_type": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "enum": [
+              "petrol",
+              "diesel",
+              "hybrid",
+              "electric",
+              "other"
+            ],
+            "maxLength": 30
+          },
+          "transmission": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "manual",
+              "automatic",
+              "robotic",
+              "cvt",
+              "other"
+            ],
+            "maxLength": 20
+          }
+        }
+      },
+      "car_modelsInput": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "BIGINT → brands",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "model_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "body_type": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "enum": [
+              "sedan",
+              "hatchback",
+              "wagon",
+              "suv",
+              "coupe",
+              "van",
+              "other"
+            ],
+            "maxLength": 30
+          },
+          "engine_type": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "enum": [
+              "petrol",
+              "diesel",
+              "hybrid",
+              "electric",
+              "other"
+            ],
+            "maxLength": 30
+          },
+          "transmission": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "manual",
+              "automatic",
+              "robotic",
+              "cvt",
+              "other"
+            ],
+            "maxLength": 20
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "brand_id",
+          "model_name",
+          "body_type",
+          "engine_type",
+          "transmission"
+        ]
+      },
+      "car_modelsUpdate": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "BIGINT → brands",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "model_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "body_type": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "enum": [
+              "sedan",
+              "hatchback",
+              "wagon",
+              "suv",
+              "coupe",
+              "van",
+              "other"
+            ],
+            "maxLength": 30
+          },
+          "engine_type": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "enum": [
+              "petrol",
+              "diesel",
+              "hybrid",
+              "electric",
+              "other"
+            ],
+            "maxLength": 30
+          },
+          "transmission": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "manual",
+              "automatic",
+              "robotic",
+              "cvt",
+              "other"
+            ],
+            "maxLength": 20
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "customers": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "first_name": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "last_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "maxLength": 30
+          },
+          "email": {
+            "description": "VARCHAR(254)",
+            "type": "string",
+            "maxLength": 254,
+            "nullable": true
+          },
+          "created_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "customersInput": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "last_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "maxLength": 30
+          },
+          "email": {
+            "description": "VARCHAR(254)",
+            "type": "string",
+            "maxLength": 254,
+            "nullable": true
+          },
+          "created_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "first_name",
+          "last_name",
+          "phone"
+        ]
+      },
+      "customersUpdate": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "last_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "maxLength": 30
+          },
+          "email": {
+            "description": "VARCHAR(254)",
+            "type": "string",
+            "maxLength": 254,
+            "nullable": true
+          },
+          "created_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "employees": {
+        "type": "object",
+        "properties": {
+          "employee_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "first_name": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "last_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "job_title": {
+            "description": "VARCHAR(60)",
+            "type": "string",
+            "maxLength": 60
+          },
+          "phone": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "maxLength": 30,
+            "nullable": true
+          },
+          "is_active": {
+            "description": "BOOLEAN",
+            "type": "boolean"
+          }
+        }
+      },
+      "employeesInput": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "last_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "job_title": {
+            "description": "VARCHAR(60)",
+            "type": "string",
+            "maxLength": 60
+          },
+          "phone": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "maxLength": 30,
+            "nullable": true
+          },
+          "is_active": {
+            "description": "BOOLEAN",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "first_name",
+          "last_name",
+          "job_title"
+        ]
+      },
+      "employeesUpdate": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "description": "VARCHAR(80)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "last_name": {
+            "description": "VARCHAR(100)",
+            "type": "string",
+            "maxLength": 100
+          },
+          "job_title": {
+            "description": "VARCHAR(60)",
+            "type": "string",
+            "maxLength": 60
+          },
+          "phone": {
+            "description": "VARCHAR(30)",
+            "type": "string",
+            "maxLength": 30,
+            "nullable": true
+          },
+          "is_active": {
+            "description": "BOOLEAN",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "vehicles": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "model_id": {
+            "description": "BIGINT → car_models",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vin": {
+            "description": "CHAR(17)",
+            "type": "string",
+            "maxLength": 17
+          },
+          "model_year": {
+            "description": "SMALLINT",
+            "type": "integer"
+          },
+          "color": {
+            "description": "VARCHAR(40)",
+            "type": "string",
+            "maxLength": 40
+          },
+          "mileage_km": {
+            "description": "INTEGER",
+            "type": "integer"
+          },
+          "vehicle_status": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "available",
+              "reserved",
+              "sold",
+              "service"
+            ],
+            "maxLength": 20
+          },
+          "received_at": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "vehiclesInput": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "description": "BIGINT → car_models",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vin": {
+            "description": "CHAR(17)",
+            "type": "string",
+            "maxLength": 17
+          },
+          "model_year": {
+            "description": "SMALLINT",
+            "type": "integer"
+          },
+          "color": {
+            "description": "VARCHAR(40)",
+            "type": "string",
+            "maxLength": 40
+          },
+          "mileage_km": {
+            "description": "INTEGER",
+            "type": "integer"
+          },
+          "vehicle_status": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "available",
+              "reserved",
+              "sold",
+              "service"
+            ],
+            "maxLength": 20
+          },
+          "received_at": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "model_id",
+          "vin",
+          "model_year",
+          "color"
+        ]
+      },
+      "vehiclesUpdate": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "description": "BIGINT → car_models",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vin": {
+            "description": "CHAR(17)",
+            "type": "string",
+            "maxLength": 17
+          },
+          "model_year": {
+            "description": "SMALLINT",
+            "type": "integer"
+          },
+          "color": {
+            "description": "VARCHAR(40)",
+            "type": "string",
+            "maxLength": 40
+          },
+          "mileage_km": {
+            "description": "INTEGER",
+            "type": "integer"
+          },
+          "vehicle_status": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "available",
+              "reserved",
+              "sold",
+              "service"
+            ],
+            "maxLength": 20
+          },
+          "received_at": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "equipment_options": {
+        "type": "object",
+        "properties": {
+          "option_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "option_name": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          },
+          "option_price": {
+            "description": "NUMERIC(12,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        }
+      },
+      "equipment_optionsInput": {
+        "type": "object",
+        "properties": {
+          "option_name": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          },
+          "option_price": {
+            "description": "NUMERIC(12,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "option_name"
+        ]
+      },
+      "equipment_optionsUpdate": {
+        "type": "object",
+        "properties": {
+          "option_name": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          },
+          "option_price": {
+            "description": "NUMERIC(12,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "vehicle_equipment": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "option_id": {
+            "description": "BIGINT → equipment_options",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "installed_at": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        }
+      },
+      "vehicle_equipmentInput": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "option_id": {
+            "description": "BIGINT → equipment_options",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "installed_at": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "vehicle_id",
+          "option_id"
+        ]
+      },
+      "vehicle_equipmentUpdate": {
+        "type": "object",
+        "properties": {
+          "installed_at": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "price_lists": {
+        "type": "object",
+        "properties": {
+          "price_list_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "name": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120
+          },
+          "valid_from": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date"
+          },
+          "valid_to": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "status": {
+            "description": "VARCHAR(12)",
+            "type": "string",
+            "enum": [
+              "draft",
+              "active",
+              "closed"
+            ],
+            "maxLength": 12
+          }
+        }
+      },
+      "price_listsInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120
+          },
+          "valid_from": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date"
+          },
+          "valid_to": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "status": {
+            "description": "VARCHAR(12)",
+            "type": "string",
+            "enum": [
+              "draft",
+              "active",
+              "closed"
+            ],
+            "maxLength": 12
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "valid_from"
+        ]
+      },
+      "price_listsUpdate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120
+          },
+          "valid_from": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date"
+          },
+          "valid_to": {
+            "description": "DATE",
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "status": {
+            "description": "VARCHAR(12)",
+            "type": "string",
+            "enum": [
+              "draft",
+              "active",
+              "closed"
+            ],
+            "maxLength": 12
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "price_list_items": {
+        "type": "object",
+        "properties": {
+          "price_list_id": {
+            "description": "BIGINT → price_lists",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "sale_price": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        }
+      },
+      "price_list_itemsInput": {
+        "type": "object",
+        "properties": {
+          "price_list_id": {
+            "description": "BIGINT → price_lists",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "sale_price": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "price_list_id",
+          "vehicle_id",
+          "sale_price"
+        ]
+      },
+      "price_list_itemsUpdate": {
+        "type": "object",
+        "properties": {
+          "sale_price": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "reservations": {
+        "type": "object",
+        "properties": {
+          "reservation_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "reserved_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "active",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "maxLength": 16
+          }
+        }
+      },
+      "reservationsInput": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "reserved_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "active",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "maxLength": 16
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "customer_id",
+          "vehicle_id",
+          "expires_at"
+        ]
+      },
+      "reservationsUpdate": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "reserved_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "active",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "maxLength": 16
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "test_drives": {
+        "type": "object",
+        "properties": {
+          "test_drive_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "scheduled_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "description": "SMALLINT",
+            "type": "integer"
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "completed",
+              "cancelled",
+              "no_show"
+            ],
+            "maxLength": 16
+          },
+          "notes": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "test_drivesInput": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "scheduled_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "description": "SMALLINT",
+            "type": "integer"
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "completed",
+              "cancelled",
+              "no_show"
+            ],
+            "maxLength": 16
+          },
+          "notes": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "customer_id",
+          "vehicle_id",
+          "scheduled_at"
+        ]
+      },
+      "test_drivesUpdate": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "scheduled_at": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration_minutes": {
+            "description": "SMALLINT",
+            "type": "integer"
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "completed",
+              "cancelled",
+              "no_show"
+            ],
+            "maxLength": 16
+          },
+          "notes": {
+            "description": "TEXT",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "sales": {
+        "type": "object",
+        "properties": {
+          "sale_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "reservation_id": {
+            "description": "BIGINT → reservations",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "sale_date": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "sale_price": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "draft",
+              "signed",
+              "cancelled"
+            ],
+            "maxLength": 16
+          }
+        }
+      },
+      "salesInput": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "reservation_id": {
+            "description": "BIGINT → reservations",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "sale_date": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "sale_price": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "draft",
+              "signed",
+              "cancelled"
+            ],
+            "maxLength": 16
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "vehicle_id",
+          "customer_id",
+          "sale_price"
+        ]
+      },
+      "salesUpdate": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "description": "BIGINT → vehicles",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "customer_id": {
+            "description": "BIGINT → customers",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "employee_id": {
+            "description": "BIGINT → employees",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "reservation_id": {
+            "description": "BIGINT → reservations",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "sale_date": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "sale_price": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "draft",
+              "signed",
+              "cancelled"
+            ],
+            "maxLength": 16
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "sale_payments": {
+        "type": "object",
+        "properties": {
+          "payment_id": {
+            "description": "BIGINT",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "sale_id": {
+            "description": "BIGINT → sales",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "payment_date": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "amount": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "method": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "bank_transfer",
+              "credit"
+            ],
+            "maxLength": 20
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "pending",
+              "received",
+              "failed",
+              "refunded"
+            ],
+            "maxLength": 16
+          },
+          "external_reference": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120,
+            "nullable": true
+          }
+        }
+      },
+      "sale_paymentsInput": {
+        "type": "object",
+        "properties": {
+          "sale_id": {
+            "description": "BIGINT → sales",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "payment_date": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "amount": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "method": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "bank_transfer",
+              "credit"
+            ],
+            "maxLength": 20
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "pending",
+              "received",
+              "failed",
+              "refunded"
+            ],
+            "maxLength": 16
+          },
+          "external_reference": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120,
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "sale_id",
+          "amount",
+          "method"
+        ]
+      },
+      "sale_paymentsUpdate": {
+        "type": "object",
+        "properties": {
+          "sale_id": {
+            "description": "BIGINT → sales",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "payment_date": {
+            "description": "TIMESTAMPTZ",
+            "type": "string",
+            "format": "date-time"
+          },
+          "amount": {
+            "description": "NUMERIC(14,2)",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "method": {
+            "description": "VARCHAR(20)",
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "bank_transfer",
+              "credit"
+            ],
+            "maxLength": 20
+          },
+          "status": {
+            "description": "VARCHAR(16)",
+            "type": "string",
+            "enum": [
+              "pending",
+              "received",
+              "failed",
+              "refunded"
+            ],
+            "maxLength": 16
+          },
+          "external_reference": {
+            "description": "VARCHAR(120)",
+            "type": "string",
+            "maxLength": 120,
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      }
+    }
+  }
+}

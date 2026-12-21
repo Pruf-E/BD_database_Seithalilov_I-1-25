@@ -1,0 +1,452 @@
+{
+  "info": {
+    "name": "Автосалон · БД 7–14",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Семь запросов",
+      "item": [
+        {
+          "name": "Марка автомобиля",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles/1/brandname",
+            "header": []
+          }
+        },
+        {
+          "name": "Карточка марки",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles/1/brand",
+            "header": []
+          }
+        },
+        {
+          "name": "Свободные машины марки",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/brands/1/available",
+            "header": []
+          }
+        },
+        {
+          "name": "Установленные опции",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles/1/options",
+            "header": []
+          }
+        },
+        {
+          "name": "Резервы клиента",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/customers/1/reservations",
+            "header": []
+          }
+        },
+        {
+          "name": "Полученные платежи",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sales/1/payments",
+            "header": []
+          }
+        },
+        {
+          "name": "Состав прайс-листа",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/price_lists/1/items",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. CRUD одной марки",
+      "item": [
+        {
+          "name": "Создать",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/brands",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Volvo\",\n  \"country\": \"Швеция\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"brandId\",pm.response.json().brand_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Список",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/brands?page=1&size=10",
+            "header": []
+          }
+        },
+        {
+          "name": "По номеру",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/brands/{{brandId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "Обновить",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/brands/{{brandId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Volvo Cars\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Удалить созданную запись",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/brands/{{brandId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "Проверить 404",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/brands/{{brandId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Иерархия из 3 марок и 5 моделей · запускать один раз",
+      "item": [
+        {
+          "name": "Demo A",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/brands",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo A\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"brandId\",pm.response.json().brand_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo B",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/brands",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo B\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"brandId\",pm.response.json().brand_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Модель B1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/car_models",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand_id\": {{brandId}},\n  \"model_name\": \"B1\",\n  \"body_type\": \"sedan\",\n  \"engine_type\": \"petrol\",\n  \"transmission\": \"automatic\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Модель B2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/car_models",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand_id\": {{brandId}},\n  \"model_name\": \"B2\",\n  \"body_type\": \"sedan\",\n  \"engine_type\": \"petrol\",\n  \"transmission\": \"automatic\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Модель B3",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/car_models",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand_id\": {{brandId}},\n  \"model_name\": \"B3\",\n  \"body_type\": \"sedan\",\n  \"engine_type\": \"petrol\",\n  \"transmission\": \"automatic\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Demo C",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/brands",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo C\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"brandId\",pm.response.json().brand_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Модель C1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/car_models",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand_id\": {{brandId}},\n  \"model_name\": \"C1\",\n  \"body_type\": \"sedan\",\n  \"engine_type\": \"petrol\",\n  \"transmission\": \"automatic\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Модель C2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/car_models",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand_id\": {{brandId}},\n  \"model_name\": \"C2\",\n  \"body_type\": \"sedan\",\n  \"engine_type\": \"petrol\",\n  \"transmission\": \"automatic\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Списки и ключи",
+      "item": [
+        {
+          "name": "Марка",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/brands",
+            "header": []
+          }
+        },
+        {
+          "name": "Модель",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/car_models",
+            "header": []
+          }
+        },
+        {
+          "name": "Клиент",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/customers",
+            "header": []
+          }
+        },
+        {
+          "name": "Сотрудник",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees",
+            "header": []
+          }
+        },
+        {
+          "name": "Автомобиль",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles",
+            "header": []
+          }
+        },
+        {
+          "name": "Опция",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/equipment_options",
+            "header": []
+          }
+        },
+        {
+          "name": "Установка опции",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicle_equipment",
+            "header": []
+          }
+        },
+        {
+          "name": "Прайс-лист",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/price_lists",
+            "header": []
+          }
+        },
+        {
+          "name": "Позиция прайса",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/price_list_items",
+            "header": []
+          }
+        },
+        {
+          "name": "Резерв",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reservations",
+            "header": []
+          }
+        },
+        {
+          "name": "Тест-драйв",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/test_drives",
+            "header": []
+          }
+        },
+        {
+          "name": "Продажа",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sales",
+            "header": []
+          }
+        },
+        {
+          "name": "Платёж",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sale_payments",
+            "header": []
+          }
+        },
+        {
+          "name": "Цена по паре ключей",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/price_list_items/1/2",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}

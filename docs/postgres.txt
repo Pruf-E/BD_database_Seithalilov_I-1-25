@@ -1,0 +1,126 @@
+PostgreSQL 18.6 · автономный режим · транзакция с откатом
+pg = 18.6
+tables_total = 13
+contype = f
+count = 17
+contype = p
+count = 13
+sale_id = 1
+sale_price = 1550000.00
+paid = 1550000.00
+balance = 0.00
+fields_total = 75
+row_count = 31
+
+GET /api/vehicles/1/brandname
+[
+  {
+    "name": "Kia"
+  }
+]
+
+GET /api/vehicles/1/brand
+[
+  {
+    "brand_id": 1,
+    "name": "Kia",
+    "country": "Корея",
+    "website": null
+  }
+]
+
+GET /api/brands/1/available
+[
+  {
+    "vehicle_id": 2,
+    "model_id": 1,
+    "vin": "DEMXA000000000002",
+    "model_year": 2024,
+    "color": "Чёрный",
+    "mileage_km": 7000,
+    "vehicle_status": "available",
+    "received_at": "2025-01-04"
+  }
+]
+
+GET /api/vehicles/1/options
+[
+  {
+    "option_id": 1,
+    "option_name": "Подогрев сидений",
+    "description": null,
+    "option_price": 20000.0
+  },
+  {
+    "option_id": 2,
+    "option_name": "Камера заднего вида",
+    "description": null,
+    "option_price": 30000.0
+  }
+]
+
+GET /api/customers/1/reservations
+[
+  {
+    "reservation_id": 1,
+    "customer_id": 1,
+    "vehicle_id": 1,
+    "employee_id": 1,
+    "reserved_at": "2025-01-10T10:00:00+03:00",
+    "expires_at": "2025-01-12T10:00:00+03:00",
+    "status": "completed"
+  }
+]
+
+GET /api/sales/1/payments
+[
+  {
+    "payment_id": 1,
+    "sale_id": 1,
+    "payment_date": "2025-01-11T12:10:00+03:00",
+    "amount": 500000.0,
+    "method": "card",
+    "status": "received",
+    "external_reference": null
+  },
+  {
+    "payment_id": 2,
+    "sale_id": 1,
+    "payment_date": "2025-01-11T13:15:00+03:00",
+    "amount": 1050000.0,
+    "method": "bank_transfer",
+    "status": "received",
+    "external_reference": null
+  }
+]
+
+GET /api/price_lists/1/items
+[
+  {
+    "price_list_id": 1,
+    "vehicle_id": 1,
+    "sale_price": 1600000.0
+  },
+  {
+    "price_list_id": 1,
+    "vehicle_id": 2,
+    "sale_price": 1700000.0
+  },
+  {
+    "price_list_id": 1,
+    "vehicle_id": 3,
+    "sale_price": 1550000.0
+  },
+  {
+    "price_list_id": 1,
+    "vehicle_id": 4,
+    "sale_price": 3400000.0
+  }
+]
+
+Проверки, для которых ожидался отказ
+duplicate key value violates unique constraint "vehicle_equipment_pkey"
+insert or update on table "vehicle_equipment" violates foreign key constraint "vehicle_equipment_vehicle_id_fkey"
+update or delete on table "brands" violates RESTRICT setting of foreign key constraint "car_models_brand_id_fkey" on table "car_models"
+new row for relation "sale_payments" violates check constraint "sale_payments_amount_check"
+duplicate key value violates unique constraint "sales_vehicle_id_key"

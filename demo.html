@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосалон · Проверка API</title><style>
+*{box-sizing:border-box}body{max-width:1020px;margin:4vh auto;padding:0 20px;font:16px/1.45 system-ui;color:#172e42;background:#f3f6f7}
+h1{font-size:32px;margin:8px 0}small,a{color:#16685c}main{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin-top:20px}
+section{padding:22px;background:white;border-radius:12px;min-width:0}section+section{background:#122c40;color:#ecf6fb}
+button,input,textarea,select{display:block;width:100%;margin:7px 0 15px;padding:10px;border:1px solid #aebec7;border-radius:6px;font:14px Consolas,monospace}
+button{color:white;background:#11675e;font:600 16px system-ui;cursor:pointer;border:none}button:hover{background:#174a53}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:62vh;overflow:auto}#status{color:#97e3ce}p{margin:8px 0} @media(max-width:720px){main{grid-template-columns:1fr}}
+</style><small>БАЗЫ ДАННЫХ　/　ВАРИАНТ 11</small><h1>Автомобильный салон</h1>
+<p>Учебная копия в SQLite. При перезапуске данные восстанавливаются. <a href="/openapi.json" target="_blank">OpenAPI</a></p>
+<main><section><label>Пример запроса<select id="choose"></select></label><label>Метод<select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
+<label>Путь<input id="path"></label><label>Тело JSON<textarea id="body" rows="4"></textarea></label>
+<button id="go">Отправить запрос</button><p>Для добавленной марки используйте номер из ответа POST. Список операций доступен в OpenAPI.</p></section>
+<section><strong id="status">Ответ</strong><pre id="result"></pre></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const samples=[['Марка автомобиля № 1','GET','vehicles/1/brand'],['Свободные Kia','GET','brands/1/available'],['Опции первой машины','GET','vehicles/1/options'],['Платежи по продаже','GET','sales/1/payments'],['Вторая страница','GET','vehicles?page=2&size=2'],['Два ключа','GET','price_list_items/1/2'],['Добавить марку','POST','brands',{name:'Volvo',country:'Швеция'}],['Изменить марку','PUT','brands/4',{name:'Volvo Cars'}],['Удалить марку','DELETE','brands/4'],['Ошибка связи','DELETE','brands/1']];
+samples.forEach(([s],i)=>el('choose').add(new Option(s,i)));
+function set(){const [,m,p,b]=samples[el('choose').value];el('method').value=m;el('path').value='/api/'+p;el('body').value=b?JSON.stringify(b,null,2):'';}
+async function send(){try{const m=el('method').value,u=el('path').value;if(!u.startsWith('/api/'))throw Error('Путь должен начинаться с /api/');
+const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:['POST','PUT'].includes(m)?el('body').value:undefined});
+el('status').textContent='HTTP '+r.status+'   ·   '+m+' '+u;el('result').textContent=await r.text();}catch(e){el('result').textContent=e.message;}}
+el('choose').onchange=set;el('go').onclick=send;set();send();
+</script></html>
